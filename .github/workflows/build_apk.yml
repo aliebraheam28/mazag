@@ -14,9 +14,19 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: flutter pub get
-      - run: flutter build apk --release
+      - name: Scaffold Flutter project and attach Mazag files
+        run: |
+          flutter create --org com.aliebraheam --project-name mazag mazag_app
+          cp pubspec.yaml mazag_app/pubspec.yaml
+          mkdir -p mazag_app/lib
+          cp lib/main.dart mazag_app/lib/main.dart
+          cd mazag_app
+          flutter pub get
+      - name: Build release APK
+        run: |
+          cd mazag_app
+          flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: mazag-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: mazag_app/build/app/outputs/flutter-apk/app-release.apk
