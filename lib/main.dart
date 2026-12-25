@@ -303,7 +303,7 @@ class _MazagHomeScreenState extends State<MazagHomeScreen> {
                           Chip(
                             label: Text(_statusLabel(post.moderation.status)),
                             backgroundColor: _statusColor(post.moderation.status)
-                                .withValues(alpha: 0.14),
+                                .withOpacity(0.14),
                           ),
                         ],
                       ),
@@ -334,4 +334,3 @@ class _MazagHomeScreenState extends State<MazagHomeScreen> {
     );
   }
 }
-
