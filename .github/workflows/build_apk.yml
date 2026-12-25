@@ -24,6 +24,14 @@ jobs:
           cp pubspec.yaml mazag_app/pubspec.yaml
           mkdir -p mazag_app/lib
           cp lib/main.dart mazag_app/lib/main.dart
+          if [ -f mazag_app/android/app/build.gradle.kts ]; then
+            sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/' mazag_app/android/app/build.gradle.kts
+            sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 35/' mazag_app/android/app/build.gradle.kts
+          fi
+          if [ -f mazag_app/android/app/build.gradle ]; then
+            sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 35/' mazag_app/android/app/build.gradle
+            sed -i 's/targetSdkVersion flutter.targetSdkVersion/targetSdkVersion 35/' mazag_app/android/app/build.gradle
+          fi
           cd mazag_app
           flutter pub get
       - name: Build release APK
